@@ -70,7 +70,7 @@
     }
 
     .stage {
-      height: 215px;
+      height: 222px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -79,28 +79,47 @@
     }
 
     .character {
-      width: 210px;
-      height: 210px;
+      width: 224px;
+      height: 220px;
       transform-origin: center bottom;
       transform: scale(var(--char-scale));
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
       pointer-events: none;
     }
 
+    .character.filling-mode {
+      animation: fillingBob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes fillingBob {
+      0%, 100% { transform: scale(var(--char-scale)) translateY(0) rotate(0deg); }
+      25% { transform: scale(calc(var(--char-scale) * 1.03)) translateY(-5px) rotate(-1.6deg); }
+      50% { transform: scale(calc(var(--char-scale) * 1.05)) translateY(-8px) rotate(0deg); }
+      75% { transform: scale(calc(var(--char-scale) * 1.03)) translateY(-4px) rotate(1.6deg); }
+    }
+
     .character svg {
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 14px 20px rgba(36, 16, 24, 0.15));
+      overflow: visible;
     }
 
     .pointer-arm {
       opacity: 0;
-      transform-origin: 158px 176px;
+      transform-origin: 162px 176px;
       transition: opacity 0.2s ease, transform 0.25s ease;
     }
     .pointer-arm.point-yes { opacity: 1; transform: rotate(22deg) translateY(8px); }
-    .pointer-arm.point-fields { opacity: 1; transform: rotate(-18deg) translateY(18px); }
+    .pointer-arm.point-fields {
+      opacity: 1;
+      animation: pointingPulse 1.15s ease-in-out infinite;
+    }
+
+    @keyframes pointingPulse {
+      0%, 100% { transform: rotate(-16deg) translateY(16px); }
+      50% { transform: rotate(-24deg) translateY(25px); }
+    }
 
     h1 {
       font-size: 1.72rem;
@@ -335,61 +354,105 @@
     <span class="badge">Special Invite</span>
 
     <div class="stage">
-      <div class="character" id="character" aria-label="Expressive character">
-        <svg viewBox="0 0 240 235">
+      <div class="character" id="character" aria-label="Realistic illustrated character">
+        <svg viewBox="0 0 240 238">
           <defs>
-            <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c3ded9" />
-              <stop offset="100%" stop-color="#84aea8" />
+            <radialGradient id="skinSphere" cx="38%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#dcebe8" />
+              <stop offset="52%" stop-color="#9ec2bc" />
+              <stop offset="100%" stop-color="#6c948e" />
+            </radialGradient>
+
+            <radialGradient id="rageSphere" cx="40%" cy="26%" r="74%">
+              <stop offset="0%" stop-color="#fecaca" />
+              <stop offset="55%" stop-color="#ef4444" />
+              <stop offset="100%" stop-color="#991b1b" />
+            </radialGradient>
+
+            <linearGradient id="shirtShade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="48%" stop-color="#eab308" />
+              <stop offset="100%" stop-color="#a16207" />
             </linearGradient>
-            <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fde047" />
-              <stop offset="100%" stop-color="#ca8a04" />
-            </linearGradient>
-            <linearGradient id="rageGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fca5a5" />
-              <stop offset="100%" stop-color="#dc2626" />
-            </linearGradient>
+
+            <radialGradient id="eyeBall" cx="40%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="72%" stop-color="#fef9c3" />
+              <stop offset="100%" stop-color="#e7d9a3" />
+            </radialGradient>
+
+            <filter id="softDrop" x="-20%" y="-20%" width="140%" height="145%">
+              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#241018" flood-opacity="0.18" />
+            </filter>
+
+            <clipPath id="headClip">
+              <path d="M62 100 C60 38, 90 20, 120 20 C150 20, 180 38, 178 100 C176 136, 150 152, 120 152 C90 152, 64 136, 62 100 Z" />
+            </clipPath>
           </defs>
 
-          <path d="M52 226 C56 182, 86 164, 120 164 C154 164, 184 182, 188 226 Z" fill="url(#shirtGrad)" stroke="#1f2937" stroke-width="4" />
-          <path d="M100 164 L120 190 L140 164" fill="#fffbeb" stroke="#1f2937" stroke-width="3.5" stroke-linejoin="round" />
-          <path d="M66 188 C42 196, 36 214, 58 220 L86 220" fill="none" stroke="url(#skinGrad)" stroke-width="15" stroke-linecap="round" />
+          <ellipse cx="120" cy="227" rx="68" ry="8" fill="#241018" opacity="0.14" />
+
+          <g filter="url(#softDrop)">
+            <path d="M48 226 C54 180, 84 162, 120 162 C156 162, 186 180, 192 226 Z" fill="url(#shirtShade)" stroke="#1f2937" stroke-width="3.6" />
+            <path d="M84 176 C80 198, 79 212, 77 225" fill="none" stroke="#854d0e" stroke-width="2.2" opacity="0.35" stroke-linecap="round" />
+            <path d="M156 176 C160 198, 161 212, 163 225" fill="none" stroke="#854d0e" stroke-width="2.2" opacity="0.35" stroke-linecap="round" />
+            <path d="M98 162 L120 191 L142 162" fill="#fffbeb" stroke="#1f2937" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M105 164 L120 184 L135 164" fill="none" stroke="#cbd5e1" stroke-width="1.5" opacity="0.7" />
+          </g>
+
+          <path d="M66 188 C42 196, 36 214, 58 220 L86 220" fill="none" stroke="#1f2937" stroke-width="18" stroke-linecap="round" opacity="0.22" transform="translate(0,2)" />
+          <path d="M66 188 C42 196, 36 214, 58 220 L86 220" fill="none" stroke="url(#skinSphere)" stroke-width="15" stroke-linecap="round" />
 
           <g class="pointer-arm" id="pointerArm">
-            <path d="M168 184 C198 186, 214 198, 224 214" fill="none" stroke="url(#skinGrad)" stroke-width="15" stroke-linecap="round" />
-            <circle cx="226" cy="216" r="7" fill="#c3ded9" stroke="#1f2937" stroke-width="3" />
+            <path d="M168 184 C198 186, 214 198, 224 214" fill="none" stroke="url(#skinSphere)" stroke-width="15" stroke-linecap="round" />
+            <circle cx="226" cy="216" r="7.5" fill="url(#skinSphere)" stroke="#1f2937" stroke-width="2.8" />
           </g>
 
-          <rect x="107" y="136" width="26" height="36" rx="12" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4" />
-          <path id="head" d="M62 100 C60 38, 90 20, 120 20 C150 20, 180 38, 178 100 C176 136, 150 152, 120 152 C90 152, 64 136, 62 100 Z" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4.5" />
+          <rect x="107" y="136" width="26" height="36" rx="12" fill="url(#skinSphere)" stroke="#1f2937" stroke-width="3.4" />
+          <path d="M108 143 Q120 153 132 143" fill="none" stroke="#1f2937" stroke-width="5" opacity="0.22" stroke-linecap="round" />
 
-          <g fill="#3f625c" opacity="0.65">
-            <circle cx="88" cy="44" r="3.4" />
-            <circle cx="106" cy="35" r="2.8" />
-            <circle cx="128" cy="37" r="3.2" />
-            <circle cx="146" cy="48" r="3" />
+          <g filter="url(#softDrop)">
+            <path id="head" d="M62 100 C60 38, 90 20, 120 20 C150 20, 180 38, 178 100 C176 136, 150 152, 120 152 C90 152, 64 136, 62 100 Z" fill="url(#skinSphere)" stroke="#1f2937" stroke-width="3.8" />
+            <g clip-path="url(#headClip)">
+              <path d="M64 96 C66 132, 92 149, 120 149 C148 149, 174 132, 176 96" fill="none" stroke="#e2f1ee" stroke-width="6" opacity="0.32" />
+              <ellipse cx="105" cy="34" rx="34" ry="14" fill="#ffffff" opacity="0.24" transform="rotate(-10 105 34)" />
+              <g fill="#2f4f4a" opacity="0.52">
+                <circle cx="88" cy="44" r="3.2" />
+                <circle cx="106" cy="35" r="2.6" />
+                <circle cx="128" cy="37" r="3" />
+                <circle cx="146" cy="48" r="2.8" />
+                <circle cx="96" cy="52" r="1.4" opacity="0.5" />
+                <circle cx="136" cy="58" r="1.3" opacity="0.5" />
+              </g>
+            </g>
           </g>
 
-          <ellipse cx="99" cy="90" rx="18" ry="20" fill="#fef9c3" stroke="#1f2937" stroke-width="4" />
-          <ellipse cx="141" cy="90" rx="18" ry="20" fill="#fef9c3" stroke="#1f2937" stroke-width="4" />
-          <circle cx="102" cy="92" r="7" fill="#991b1b" />
-          <circle cx="138" cy="92" r="7" fill="#991b1b" />
-          <circle cx="104.5" cy="89.5" r="2.3" fill="#fff" />
-          <circle cx="140.5" cy="89.5" r="2.3" fill="#fff" />
+          <path d="M104 54 Q120 49 136 54" fill="none" stroke="#1f2937" stroke-width="2.2" opacity="0.35" stroke-linecap="round" />
+          <path d="M110 61 Q120 57 130 61" fill="none" stroke="#1f2937" stroke-width="1.8" opacity="0.25" stroke-linecap="round" />
 
-          <path id="lidL" d="M81 84 Q99 78 117 84 L117 70 L81 70 Z" fill="#84aea8" stroke="#1f2937" stroke-width="3.5" />
-          <path id="lidR" d="M123 84 Q141 78 159 84 L159 70 L123 70 Z" fill="#84aea8" stroke="#1f2937" stroke-width="3.5" />
+          <ellipse cx="99" cy="90" rx="18" ry="20" fill="url(#eyeBall)" stroke="#1f2937" stroke-width="3.4" />
+          <ellipse cx="141" cy="90" rx="18" ry="20" fill="url(#eyeBall)" stroke="#1f2937" stroke-width="3.4" />
+          <circle cx="102" cy="92" r="7.2" fill="#7f1d1d" />
+          <circle cx="138" cy="92" r="7.2" fill="#7f1d1d" />
+          <circle cx="102" cy="92" r="3.4" fill="#18181b" />
+          <circle cx="138" cy="92" r="3.4" fill="#18181b" />
+          <circle cx="105" cy="89" r="2.6" fill="#ffffff" />
+          <circle cx="141" cy="89" r="2.6" fill="#ffffff" />
+
+          <path id="lidL" d="M81 84 Q99 78 117 84 L117 70 L81 70 Z" fill="#7ca59f" stroke="#1f2937" stroke-width="3" />
+          <path id="lidR" d="M123 84 Q141 78 159 84 L159 70 L123 70 Z" fill="#7ca59f" stroke="#1f2937" stroke-width="3" />
 
           <path id="browL" d="M81 71 L115 78" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
           <path id="browR" d="M159 71 L125 78" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
 
-          <path d="M110 88 C103 106, 102 132, 120 136 C138 132, 137 106, 130 88 Z" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4" />
-          <path id="mouth" d="M72 122 C82 115, 94 120, 104 127 M168 122 C158 115, 146 120, 136 127" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M110 88 C103 106, 102 132, 120 136 C138 132, 137 106, 130 88 Z" fill="url(#skinSphere)" stroke="#1f2937" stroke-width="3.4" />
+          <path d="M116 96 C113 110, 113 122, 118 128" fill="none" stroke="#ffffff" stroke-width="2.4" opacity="0.35" stroke-linecap="round" />
+
+          <path id="mouth" d="M72 122 C82 115, 94 120, 104 127 M168 122 C158 115, 146 120, 136 127" fill="none" stroke="#1f2937" stroke-width="4.2" stroke-linecap="round" />
 
           <g id="joyFX" opacity="0">
-            <ellipse cx="84" cy="112" rx="9" ry="5" fill="#fb7185" />
-            <ellipse cx="156" cy="112" rx="9" ry="5" fill="#fb7185" />
+            <ellipse cx="84" cy="112" rx="10" ry="5.5" fill="#fb7185" opacity="0.72" />
+            <ellipse cx="156" cy="112" rx="10" ry="5.5" fill="#fb7185" opacity="0.72" />
             <path d="M42 70 C42 60, 28 60, 28 71 C28 80, 42 88, 42 88 C42 88, 56 80, 56 71 C56 60, 42 60, 42 70 Z" fill="#e11d48" />
             <path d="M198 62 C198 54, 187 54, 187 63 C187 70, 198 76, 198 76 C198 76, 209 70, 209 63 C209 54, 198 54, 198 62 Z" fill="#fb7185" />
           </g>
@@ -442,7 +505,6 @@
   </main>
 
   <script>
-    // اختياري: حط رقمك الدولي بدون + ولا أصفار في البداية مثلاً "212600000000"
     const WHATSAPP_PHONE = "";
 
     const card = document.getElementById("card");
@@ -496,7 +558,6 @@
       const padX = Math.max(16, bw / 2 + 12);
       const padY = Math.max(14, bh / 2 + 10);
 
-      // يختار موضعاً في النصف الأيمن أو العلوي/السفلي بعيداً عن مركز Yes
       const candidates = [
         { x: w * 0.78, y: h * 0.28 },
         { x: w * 0.80, y: h * 0.74 },
@@ -536,7 +597,7 @@
         mouth.setAttribute("d", "M76 128 Q120 109 164 128");
         rageFX.setAttribute("opacity", "0.85");
       } else {
-        head.setAttribute("fill", "url(#rageGrad)");
+        head.setAttribute("fill", "url(#rageSphere)");
         browL.setAttribute("d", "M75 59 L117 82");
         browR.setAttribute("d", "M165 59 L123 82");
         mouth.setAttribute("d", "M74 132 Q120 102 166 132");
@@ -551,7 +612,7 @@
 
     yesBtn.addEventListener("click", () => {
       document.documentElement.style.setProperty("--char-scale", "1.08");
-      head.setAttribute("fill", "url(#skinGrad)");
+      head.setAttribute("fill", "url(#skinSphere)");
       browL.setAttribute("d", "M80 70 Q99 59 115 70");
       browR.setAttribute("d", "M125 70 Q141 59 160 70");
       lidL.setAttribute("d", "M81 75 Q99 69 117 75 L117 66 L81 66 Z");
@@ -566,6 +627,7 @@
       subtitle.textContent = "Yay! Fill in the fields below to lock our date:";
       arena.style.display = "none";
       datePanel.classList.add("show");
+      character.classList.add("filling-mode");
       triggerAnim(character, "char-joy");
     });
 
@@ -587,6 +649,7 @@
       finalPayload = `Malak's date choice: ${selectedStyle} — ${dateVal} at ${timeVal}\n${shareUrl}`;
       datePanel.classList.remove("show");
       pointerArm.classList.remove("point-fields");
+      character.classList.remove("filling-mode");
       subtitle.textContent = "It's a date! ❤️";
       summaryText.innerHTML = `${selectedStyle}<br>${dateVal} at ${timeVal}`;
 
@@ -608,7 +671,6 @@
       }
     });
 
-    // إذا فتح المستخدم رابطاً فيه #choice=... يعرض الاختيار مباشرة
     if (location.hash.startsWith("#choice=")) {
       const parts = decodeURIComponent(location.hash.replace("#choice=", "")).split("|");
       if (parts.length >= 2) {
