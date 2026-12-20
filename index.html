@@ -1,398 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For Malak ❤️</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #ffe6f0 0%, #ffc2d4 50%, #ff99b8 100%);
-      overflow-x: hidden;
+      background: linear-gradient(135deg, #fff1f5, #ffe4e6);
       padding: 20px;
+      overflow-x: hidden;
     }
-
     .card {
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 28px;
-      padding: 36px 26px;
-      max-width: 440px;
       width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(255, 77, 136, 0.25);
+      box-shadow: 0 18px 45px rgba(190, 24, 93, 0.14);
       position: relative;
-      z-index: 2;
     }
-
-    .emoji {
-      font-size: 58px;
-      margin-bottom: 10px;
-      display: block;
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    h1 {
-      color: #d6336c;
-      font-size: 1.75rem;
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-
-    p {
-      color: #555;
-      font-size: 1rem;
-      margin-bottom: 24px;
-    }
-
-    .buttons {
+    .char-wrap {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      transform-origin: center bottom;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .char-wrap svg { width: 100%; height: 100%; }
+    h1 { font-size: 1.45rem; color: #881337; margin-bottom: 8px; }
+    .msg { min-height: 44px; color: #4c0519; font-size: 0.98rem; margin-bottom: 18px; }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      min-height: 75px;
     }
-
     button {
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 1rem;
       font-weight: 700;
-      transition: all 0.25s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-    }
-
-    .primary-btn {
-      background: linear-gradient(135deg, #ff4d88, #e6005c);
-      color: white;
-      font-size: 1.1rem;
-      padding: 14px 32px;
-    }
-
-    .primary-btn:hover {
-      transform: scale(1.04);
-      box-shadow: 0 8px 24px rgba(230, 0, 92, 0.35);
-    }
-
-    #noBtn {
-      background: #f1f3f5;
-      color: #495057;
-      font-size: 1rem;
-      padding: 12px 26px;
-      position: relative;
-      z-index: 4;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    /* Form styles */
-    .form-group {
-      text-align: left;
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      color: #d6336c;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 2px solid #ffd6e0;
-      border-radius: 14px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-      color: #333;
-      background: #fff9fb;
-    }
-
-    .form-group input:focus {
-      border-color: #ff4d88;
-    }
-
-    .date-types {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .type-option {
-      background: #fff0f5;
-      border: 2px solid #ffd6e0;
-      border-radius: 14px;
-      padding: 12px 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #444;
       cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-      box-shadow: none;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
-
-    .type-option.selected {
-      background: #ff4d88;
-      color: white;
-      border-color: #e6005c;
-      transform: scale(1.03);
+    #yesBtn { background: #e11d48; color: #fff; }
+    #noBtn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
     }
-
-    .summary-box {
-      background: #fff0f5;
-      border: 2px dashed #ff8fab;
-      border-radius: 16px;
-      padding: 18px;
-      margin: 18px 0 22px;
-      text-align: left;
-      color: #333;
-      line-height: 1.8;
-      font-size: 1rem;
+    .shake { animation: shakePhone 0.35s ease; }
+    @keyframes shakePhone {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-8px, 3px) rotate(-1.5deg); }
+      40% { transform: translate(8px, -3px) rotate(1.5deg); }
+      60% { transform: translate(-6px, -2px) rotate(-1deg); }
+      80% { transform: translate(6px, 2px) rotate(1deg); }
     }
-
-    .whatsapp-btn {
-      background: linear-gradient(135deg, #25D366, #128C7E);
-      color: white;
-      width: 100%;
-      padding: 14px;
-      font-size: 1.05rem;
-      margin-bottom: 10px;
+    .angry-shake { animation: angryFace 0.35s ease; }
+    @keyframes angryFace {
+      0%, 100% { transform: scale(var(--s, 1)) rotate(0deg); }
+      25% { transform: scale(var(--s, 1)) rotate(-7deg); }
+      75% { transform: scale(var(--s, 1)) rotate(7deg); }
     }
-
-    .copy-btn {
-      background: #f1f3f5;
-      color: #333;
-      width: 100%;
-      padding: 12px;
-      font-size: 0.95rem;
-      box-shadow: none;
-    }
-
-    .heart {
-      position: fixed;
-      bottom: -20px;
-      font-size: 24px;
-      animation: floatUp 4s linear forwards;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-    }
+    .form-box { display: none; margin-top: 18px; text-align: right; gap: 10px; flex-direction: column; }
+    .form-box.show { display: flex; }
+    input, button[type="submit"] { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #fda4af; }
+    button[type="submit"] { background: #be123c; color: #fff; border: 0; }
   </style>
 </head>
 <body>
-
-  <!-- Step 1: Question -->
-  <div class="card" id="questionCard">
-    <span class="emoji">🥺💖</span>
-    <h1>Malak, will you go on a date with me?</h1>
-    <p id="subtext">I promise it'll be super fun and worth your time ✨</p>
-
-    <div class="buttons">
-      <button class="primary-btn" id="yesBtn">Yes! ❤️</button>
-      <button id="noBtn">No</button>
-    </div>
-  </div>
-
-  <!-- Step 2: Choose Day, Time, and Date Type -->
-  <div class="card hidden" id="pickerCard">
-    <span class="emoji">🥰🎉</span>
-    <h1>Yay! Now plan our date, Malak 💕</h1>
-    <p>Pick whatever sounds best to you:</p>
-
-    <div class="form-group">
-      <label for="dateInput">📅 Choose the day</label>
-      <input type="date" id="dateInput" />
+  <div class="card" id="card">
+    <div class="char-wrap" id="charWrap" style="--s:1;">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <circle id="face" cx="80" cy="84" r="54" fill="#fde68a" stroke="#b45309" stroke-width="4" />
+        <path id="browL" d="M44 62 L68 70" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" />
+        <path id="browR" d="M116 62 L92 70" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" />
+        <circle cx="60" cy="78" r="6" fill="#1e293b" />
+        <circle cx="100" cy="78" r="6" fill="#1e293b" />
+        <path id="mouth" d="M58 112 Q80 96 102 112" fill="none" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" />
+        <g id="vein" opacity="0">
+          <path d="M116 38 L126 30 M122 44 L134 42 M120 34 L122 22" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </svg>
     </div>
 
-    <div class="form-group">
-      <label for="timeInput">⏰ Choose the time</label>
-      <input type="time" id="timeInput" />
+    <h1>ملاك، واش نتلاقاو؟ ✨</h1>
+    <p class="msg" id="msg">اختاري اللي يريحك… ولكن فكري مزيان 👀</p>
+
+    <div class="actions">
+      <button id="yesBtn" type="button">Yes 💖</button>
+      <button id="noBtn" type="button">No 🙃</button>
     </div>
 
-    <div class="form-group">
-      <label>💖 What kind of date?</label>
-      <div class="date-types" id="dateTypes">
-        <button type="button" class="type-option" data-type="Coffee Date ☕">Coffee Date ☕</button>
-        <button type="button" class="type-option" data-type="Dinner Date 🍽️">Dinner Date 🍽️</button>
-        <button type="button" class="type-option" data-type="Sunset Walk 🌅">Sunset Walk 🌅</button>
-        <button type="button" class="type-option" data-type="Movie Night 🎬">Movie Night 🎬</button>
-      </div>
-    </div>
-
-    <button class="primary-btn" id="confirmBtn" style="width: 100%; margin-top: 8px;">Confirm Date ❤️</button>
-  </div>
-
-  <!-- Step 3: Confirmation -->
-  <div class="card hidden" id="successCard">
-    <span class="emoji">💌✨</span>
-    <h1>It's a date, Malak!</h1>
-    <p>Can't wait to see you ❤️</p>
-
-    <div class="summary-box" id="summaryBox"></div>
-
-    <button class="whatsapp-btn" id="sendBtn">Send to me on WhatsApp 💬</button>
-    <button class="copy-btn" id="copyBtn">Copy details 📋</button>
+    <form class="form-box" id="dateForm">
+      <input type="date" required />
+      <input type="time" required />
+      <button type="submit">تأكيد الموعد</button>
+    </form>
   </div>
 
   <script>
-    const yesBtn = document.getElementById('yesBtn');
-    const noBtn = document.getElementById('noBtn');
-    const subtext = document.getElementById('subtext');
-    const questionCard = document.getElementById('questionCard');
-    const pickerCard = document.getElementById('pickerCard');
-    const successCard = document.getElementById('successCard');
-
-    const dateInput = document.getElementById('dateInput');
-    const timeInput = document.getElementById('timeInput');
-    const typeOptions = document.querySelectorAll('.type-option');
-    const confirmBtn = document.getElementById('confirmBtn');
-    const summaryBox = document.getElementById('summaryBox');
-    const sendBtn = document.getElementById('sendBtn');
-    const copyBtn = document.getElementById('copyBtn');
-
-    let selectedType = '';
-    let finalMessage = '';
-
-    // Set minimum date to today
-    const today = new Date().toISOString().split('T')[0];
-    dateInput.min = today;
-    dateInput.value = today;
-
-    const funnyMessages = [
-      "Are you sure? Think again 😅",
-      "Nice try, Malak! 😜",
-      "Wait... you clicked the wrong one!",
-      "I'm not taking no for an answer 🙈",
-      "Look how big the Yes button is getting 👀",
-      "Okay, just click Yes already! ❤️"
-    ];
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+    const charWrap = document.getElementById("charWrap");
+    const face = document.getElementById("face");
+    const browL = document.getElementById("browL");
+    const browR = document.getElementById("browR");
+    const mouth = document.getElementById("mouth");
+    const vein = document.getElementById("vein");
+    const msg = document.getElementById("msg");
+    const form = document.getElementById("dateForm");
 
     let noCount = 0;
-    let yesScale = 1;
+    const stages = [
+      "أه؟ متأكدة؟ 🤨",
+      "بديت كنعصب شوية راه 😤",
+      "صافي راه غادي ننفجر! 🤬",
+      "واخا No باينة، ولكن Yes أحسن 😡"
+    ];
 
-    function moveNoButton() {
-      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
-
-      const randomX = Math.max(10, Math.floor(Math.random() * maxX));
-      const randomY = Math.max(10, Math.floor(Math.random() * maxY));
-
-      noBtn.style.position = 'fixed';
-      noBtn.style.left = randomX + 'px';
-      noBtn.style.top = randomY + 'px';
-
-      yesScale += 0.22;
-      yesBtn.style.transform = `scale(${yesScale})`;
-
-      subtext.textContent = funnyMessages[noCount % funnyMessages.length];
+    noBtn.addEventListener("click", () => {
       noCount++;
-    }
+      const scale = Math.min(1.65, 1 + noCount * 0.14);
+      charWrap.style.setProperty("--s", scale);
+      charWrap.style.transform = `scale(${scale})`;
 
-    noBtn.addEventListener('mouseover', moveNoButton);
-    noBtn.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      moveNoButton();
-    });
-    noBtn.addEventListener('click', moveNoButton);
-
-    // Go to picker step
-    yesBtn.addEventListener('click', () => {
-      questionCard.classList.add('hidden');
-      noBtn.classList.add('hidden');
-      pickerCard.classList.remove('hidden');
-      startHearts();
-    });
-
-    // Date type selection
-    typeOptions.forEach(btn => {
-      btn.addEventListener('click', () => {
-        typeOptions.forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        selectedType = btn.dataset.type;
-      });
-    });
-
-    // Confirm date
-    confirmBtn.addEventListener('click', () => {
-      const dateVal = dateInput.value;
-      const timeVal = timeInput.value;
-
-      if (!dateVal || !timeVal || !selectedType) {
-        alert('Please pick a day, a time, and a date type first! 💕');
-        return;
+      // تعبيرات الغضب
+      if (noCount === 1) {
+        face.setAttribute("fill", "#fed7aa");
+        browL.setAttribute("d", "M44 58 L68 70");
+        browR.setAttribute("d", "M116 58 L92 70");
+      } else if (noCount === 2) {
+        face.setAttribute("fill", "#fca5a5");
+        vein.setAttribute("opacity", "0.7");
+      } else {
+        face.setAttribute("fill", "#f87171");
+        mouth.setAttribute("d", "M56 118 Q80 94 104 118");
+        vein.setAttribute("opacity", "1");
       }
 
-      summaryBox.innerHTML = `
-        <strong>📅 Day:</strong> ${dateVal}<br>
-        <strong>⏰ Time:</strong> ${timeVal}<br>
-        <strong>💖 Vibe:</strong> ${selectedType}
-      `;
+      msg.textContent = stages[Math.min(noCount - 1, stages.length - 1)];
 
-      finalMessage = `Hey! I said YES to our date ❤️\n📅 Day: ${dateVal}\n⏰ Time: ${timeVal}\n💖 Vibe: ${selectedType}`;
-
-      pickerCard.classList.add('hidden');
-      successCard.classList.remove('hidden');
+      // اهتزاز الشاشة + محاولة اهتزاز الهاتف (أندرويد؛ iOS Safari يتجاهل vibrate بصمت)
+      card.classList.remove("shake");
+      charWrap.classList.remove("angry-shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+      charWrap.classList.add("angry-shake");
+      if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
     });
 
-    // Send via WhatsApp (you can add your number inside the URL if you want: https://wa.me/212XXXXXXXXX?text=...)
-    sendBtn.addEventListener('click', () => {
-      const url = `https://wa.me/?text=${encodeURIComponent(finalMessage)}`;
-      window.open(url, '_blank');
+    yesBtn.addEventListener("click", () => {
+      face.setAttribute("fill", "#fde68a");
+      vein.setAttribute("opacity", "0");
+      browL.setAttribute("d", "M46 64 Q58 54 68 64");
+      browR.setAttribute("d", "M92 64 Q102 54 114 64");
+      mouth.setAttribute("d", "M56 102 Q80 128 104 102");
+      charWrap.style.transform = "scale(1.1)";
+      msg.textContent = "هكا نبغيك! اختاري النهار والوقت 🥰";
+      form.classList.add("show");
     });
 
-    // Copy details
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(finalMessage).then(() => {
-        copyBtn.textContent = 'Copied! ✅';
-        setTimeout(() => {
-          copyBtn.textContent = 'Copy details 📋';
-        }, 2000);
-      });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      msg.textContent = "تم التسجيل! نتلاقاو في الموعد ✨";
+      form.style.display = "none";
     });
-
-    function startHearts() {
-      const emojis = ['❤️', '💖', '💕', '🥰', '✨', '🌹'];
-      setInterval(() => {
-        const heart = document.createElement('div');
-        heart.classList.add('heart');
-        heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.fontSize = (Math.random() * 20 + 18) + 'px';
-        heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
-        document.body.appendChild(heart);
-
-        setTimeout(() => {
-          heart.remove();
-        }, 5000);
-      }, 220);
-    }
   </script>
-
 </body>
 </html>
