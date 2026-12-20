@@ -1,43 +1,59 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For Malak ❤️</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #fff1f5, #ffe4e6);
+      background: radial-gradient(circle at top, #fff1f2 0%, #ffe4e6 55%, #fecdd3 100%);
       padding: 20px;
       overflow-x: hidden;
     }
     .card {
       width: 100%;
-      max-width: 400px;
-      background: #fff;
-      border-radius: 24px;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
       padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(190, 24, 93, 0.14);
-      position: relative;
+      box-shadow: 0 22px 50px rgba(190, 24, 93, 0.16);
+      border: 1px solid rgba(251, 113, 133, 0.25);
     }
-    .char-wrap {
-      width: 150px;
-      height: 150px;
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #be123c;
+      background: #ffe4e6;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .char-stage {
+      width: 170px;
+      height: 170px;
       margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       transform-origin: center bottom;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .char-wrap svg { width: 100%; height: 100%; }
-    h1 { font-size: 1.45rem; color: #881337; margin-bottom: 8px; }
-    .msg { min-height: 44px; color: #4c0519; font-size: 0.98rem; margin-bottom: 18px; }
+    .char-stage svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 16px rgba(136, 19, 55, 0.18));
+    }
+    h1 { font-size: 1.55rem; color: #881337; margin-bottom: 8px; }
+    .msg { min-height: 46px; color: #4c0519; font-size: 0.98rem; line-height: 1.45; margin-bottom: 18px; }
     .actions {
       display: flex;
       gap: 12px;
@@ -47,138 +63,256 @@
     }
     button {
       border: 0;
-      border-radius: 14px;
-      padding: 12px 22px;
+      border-radius: 15px;
+      padding: 12px 24px;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    #yesBtn { background: #e11d48; color: #fff; }
+    #yesBtn {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(225, 29, 72, 0.28);
+    }
     #noBtn {
-      background: #f1f5f9;
+      background: #f8fafc;
       color: #0f172a;
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
       flex-shrink: 0;
     }
-    .shake { animation: shakePhone 0.35s ease; }
-    @keyframes shakePhone {
+    .shake { animation: shakeCard 0.36s ease; }
+    @keyframes shakeCard {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      20% { transform: translate(-8px, 3px) rotate(-1.5deg); }
-      40% { transform: translate(8px, -3px) rotate(1.5deg); }
+      20% { transform: translate(-9px, 3px) rotate(-1.5deg); }
+      40% { transform: translate(9px, -3px) rotate(1.5deg); }
       60% { transform: translate(-6px, -2px) rotate(-1deg); }
       80% { transform: translate(6px, 2px) rotate(1deg); }
     }
-    .angry-shake { animation: angryFace 0.35s ease; }
-    @keyframes angryFace {
+    .char-rage { animation: charRage 0.34s ease; }
+    @keyframes charRage {
       0%, 100% { transform: scale(var(--s, 1)) rotate(0deg); }
-      25% { transform: scale(var(--s, 1)) rotate(-7deg); }
-      75% { transform: scale(var(--s, 1)) rotate(7deg); }
+      25% { transform: scale(var(--s, 1)) rotate(-6deg); }
+      75% { transform: scale(var(--s, 1)) rotate(6deg); }
     }
-    .form-box { display: none; margin-top: 18px; text-align: right; gap: 10px; flex-direction: column; }
-    .form-box.show { display: flex; }
-    input, button[type="submit"] { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #fda4af; }
-    button[type="submit"] { background: #be123c; color: #fff; border: 0; }
+    .date-picker {
+      display: none;
+      margin-top: 18px;
+      text-align: left;
+      animation: fadeUp 0.25s ease;
+    }
+    .date-picker.show { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .date-option {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #881337;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .date-option.active {
+      background: #e11d48;
+      color: #fff;
+      border-color: #e11d48;
+    }
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    input[type="date"], input[type="time"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #fda4af;
+      font-size: 0.92rem;
+      color: #4c0519;
+      background: #fff;
+    }
+    #confirmBtn {
+      width: 100%;
+      background: #881337;
+      color: #fff;
+    }
+    .summary {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff1f2;
+      color: #881337;
+      font-weight: 600;
+      display: none;
+    }
+    .summary.show { display: block; }
   </style>
 </head>
 <body>
   <div class="card" id="card">
-    <div class="char-wrap" id="charWrap" style="--s:1;">
-      <svg viewBox="0 0 160 160" aria-hidden="true">
-        <circle id="face" cx="80" cy="84" r="54" fill="#fde68a" stroke="#b45309" stroke-width="4" />
-        <path id="browL" d="M44 62 L68 70" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" />
-        <path id="browR" d="M116 62 L92 70" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" />
-        <circle cx="60" cy="78" r="6" fill="#1e293b" />
-        <circle cx="100" cy="78" r="6" fill="#1e293b" />
-        <path id="mouth" d="M58 112 Q80 96 102 112" fill="none" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" />
+    <div class="badge">Special Invite</div>
+
+    <div class="char-stage" id="charStage" style="--s:1;">
+      <!-- Illustrated Character (SVG) -->
+      <svg viewBox="0 0 200 200" aria-label="Animated character">
+        <!-- Shoulders / Hoodie -->
+        <path d="M36 192 C42 152, 72 138, 100 138 C128 138, 158 152, 164 192 Z" fill="#be123c" />
+        <path d="M78 142 L100 168 L122 142" fill="#ffe4e6" />
+        <!-- Neck -->
+        <rect x="86" y="118" width="28" height="28" rx="12" fill="#f1c29b" />
+        <!-- Ears -->
+        <circle cx="48" cy="94" r="11" fill="#f1c29b" />
+        <circle cx="152" cy="94" r="11" fill="#f1c29b" />
+        <!-- Head -->
+        <rect id="head" x="52" y="38" width="96" height="102" rx="46" fill="#fbd3b4" stroke="#9a3412" stroke-width="3" />
+        <!-- Hair -->
+        <path d="M52 84 C50 34, 80 20, 106 24 C134 20, 152 42, 148 84 C138 60, 122 54, 100 56 C78 54, 62 62, 52 84 Z" fill="#27272a" />
+        <!-- Cheeks -->
+        <ellipse id="cheekL" cx="74" cy="103" rx="9" ry="5" fill="#fb7185" opacity="0.25" />
+        <ellipse id="cheekR" cx="126" cy="103" rx="9" ry="5" fill="#fb7185" opacity="0.25" />
+        <!-- Eyes -->
+        <circle cx="79" cy="89" r="7" fill="#18181b" />
+        <circle cx="121" cy="89" r="7" fill="#18181b" />
+        <circle cx="81.5" cy="86.5" r="2.3" fill="#ffffff" />
+        <circle cx="123.5" cy="86.5" r="2.3" fill="#ffffff" />
+        <!-- Eyebrows -->
+        <path id="browL" d="M64 74 Q79 68 92 75" fill="none" stroke="#27272a" stroke-width="5" stroke-linecap="round" />
+        <path id="browR" d="M108 75 Q121 68 136 74" fill="none" stroke="#27272a" stroke-width="5" stroke-linecap="round" />
+        <!-- Mouth -->
+        <path id="mouth" d="M82 114 Q100 126 118 114" fill="none" stroke="#7c2d12" stroke-width="4.5" stroke-linecap="round" />
+        <!-- Anger Vein -->
         <g id="vein" opacity="0">
-          <path d="M116 38 L126 30 M122 44 L134 42 M120 34 L122 22" stroke="#dc2626" stroke-width="3" stroke-linecap="round" />
+          <path d="M142 48 L153 38 M149 55 L163 53 M147 43 L150 29" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" />
         </g>
       </svg>
     </div>
 
-    <h1>ملاك، واش نتلاقاو؟ ✨</h1>
-    <p class="msg" id="msg">اختاري اللي يريحك… ولكن فكري مزيان 👀</p>
+    <h1>For Malak ✨</h1>
+    <p class="msg" id="msg">Would you like to go on a date with me?</p>
 
-    <div class="actions">
+    <div class="actions" id="actions">
       <button id="yesBtn" type="button">Yes 💖</button>
-      <button id="noBtn" type="button">No 🙃</button>
+      <button id="noBtn" type="button">No</button>
     </div>
 
-    <form class="form-box" id="dateForm">
-      <input type="date" required />
-      <input type="time" required />
-      <button type="submit">تأكيد الموعد</button>
-    </form>
+    <div class="date-picker" id="datePicker">
+      <div class="date-grid" id="dateOptions">
+        <button type="button" class="date-option active" data-type="Coffee Date">☕ Coffee</button>
+        <button type="button" class="date-option" data-type="Dinner Date">🍝 Dinner</button>
+        <button type="button" class="date-option" data-type="Sunset Walk">🌅 Sunset Walk</button>
+        <button type="button" class="date-option" data-type="Cinema Night">🎬 Cinema</button>
+      </div>
+      <div class="inputs">
+        <input type="date" id="dateInput" required />
+        <input type="time" id="timeInput" required />
+      </div>
+      <button type="button" id="confirmBtn">Confirm Date</button>
+    </div>
+
+    <div class="summary" id="summary"></div>
   </div>
 
   <script>
-    const noBtn = document.getElementById("noBtn");
     const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
     const card = document.getElementById("card");
-    const charWrap = document.getElementById("charWrap");
-    const face = document.getElementById("face");
+    const charStage = document.getElementById("charStage");
+    const head = document.getElementById("head");
     const browL = document.getElementById("browL");
     const browR = document.getElementById("browR");
     const mouth = document.getElementById("mouth");
     const vein = document.getElementById("vein");
+    const cheekL = document.getElementById("cheekL");
+    const cheekR = document.getElementById("cheekR");
     const msg = document.getElementById("msg");
-    const form = document.getElementById("dateForm");
+    const actions = document.getElementById("actions");
+    const datePicker = document.getElementById("datePicker");
+    const dateOptions = document.querySelectorAll(".date-option");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const summary = document.getElementById("summary");
 
     let noCount = 0;
-    const stages = [
-      "أه؟ متأكدة؟ 🤨",
-      "بديت كنعصب شوية راه 😤",
-      "صافي راه غادي ننفجر! 🤬",
-      "واخا No باينة، ولكن Yes أحسن 😡"
+    let selectedType = "Coffee Date";
+
+    const lines = [
+      "Wait… really? Think about it again.",
+      "Okay, now the character is getting annoyed.",
+      "Seriously Malak?! Press Yes already!",
+      "Maximum rage mode unlocked — No is still here, though."
     ];
 
     noBtn.addEventListener("click", () => {
       noCount++;
-      const scale = Math.min(1.65, 1 + noCount * 0.14);
-      charWrap.style.setProperty("--s", scale);
-      charWrap.style.transform = `scale(${scale})`;
+      const scale = Math.min(1.55, 1 + noCount * 0.12);
+      charStage.style.setProperty("--s", scale);
+      charStage.style.transform = `scale(${scale})`;
 
-      // تعبيرات الغضب
       if (noCount === 1) {
-        face.setAttribute("fill", "#fed7aa");
-        browL.setAttribute("d", "M44 58 L68 70");
-        browR.setAttribute("d", "M116 58 L92 70");
+        head.setAttribute("fill", "#fbc4ab");
+        browL.setAttribute("d", "M64 69 L92 79");
+        browR.setAttribute("d", "M136 69 L108 79");
+        mouth.setAttribute("d", "M84 118 Q100 112 116 118");
       } else if (noCount === 2) {
-        face.setAttribute("fill", "#fca5a5");
-        vein.setAttribute("opacity", "0.7");
+        head.setAttribute("fill", "#fca5a5");
+        vein.setAttribute("opacity", "0.65");
+        cheekL.setAttribute("opacity", "0.6");
+        cheekR.setAttribute("opacity", "0.6");
       } else {
-        face.setAttribute("fill", "#f87171");
-        mouth.setAttribute("d", "M56 118 Q80 94 104 118");
+        head.setAttribute("fill", "#f87171");
+        browL.setAttribute("d", "M62 66 L94 82");
+        browR.setAttribute("d", "M138 66 L106 82");
+        mouth.setAttribute("d", "M80 124 Q100 104 120 124");
         vein.setAttribute("opacity", "1");
       }
 
-      msg.textContent = stages[Math.min(noCount - 1, stages.length - 1)];
+      msg.textContent = lines[Math.min(noCount - 1, lines.length - 1)];
 
-      // اهتزاز الشاشة + محاولة اهتزاز الهاتف (أندرويد؛ iOS Safari يتجاهل vibrate بصمت)
       card.classList.remove("shake");
-      charWrap.classList.remove("angry-shake");
+      charStage.classList.remove("char-rage");
       void card.offsetWidth;
       card.classList.add("shake");
-      charWrap.classList.add("angry-shake");
-      if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+      charStage.classList.add("char-rage");
+      if (navigator.vibrate) navigator.vibrate([70, 35, 70]);
     });
 
     yesBtn.addEventListener("click", () => {
-      face.setAttribute("fill", "#fde68a");
+      head.setAttribute("fill", "#fbd3b4");
       vein.setAttribute("opacity", "0");
-      browL.setAttribute("d", "M46 64 Q58 54 68 64");
-      browR.setAttribute("d", "M92 64 Q102 54 114 64");
-      mouth.setAttribute("d", "M56 102 Q80 128 104 102");
-      charWrap.style.transform = "scale(1.1)";
-      msg.textContent = "هكا نبغيك! اختاري النهار والوقت 🥰";
-      form.classList.add("show");
+      browL.setAttribute("d", "M64 76 Q79 64 92 76");
+      browR.setAttribute("d", "M108 76 Q121 64 136 76");
+      mouth.setAttribute("d", "M78 110 Q100 134 122 110");
+      charStage.style.transform = "scale(1.08)";
+      msg.textContent = "Awesome! Pick your date style, day, and time:";
+      actions.style.display = "none";
+      datePicker.classList.add("show");
     });
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      msg.textContent = "تم التسجيل! نتلاقاو في الموعد ✨";
-      form.style.display = "none";
+    dateOptions.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        dateOptions.forEach((o) => o.classList.remove("active"));
+        opt.classList.add("active");
+        selectedType = opt.dataset.type;
+      });
+    });
+
+    confirmBtn.addEventListener("click", () => {
+      const d = document.getElementById("dateInput").value || "Soon";
+      const t = document.getElementById("timeInput").value || "Evening";
+      datePicker.classList.remove("show");
+      msg.textContent = "It's a date! ❤️";
+      summary.textContent = `${selectedType} — ${d} at ${t}`;
+      summary.classList.add("show");
     });
   </script>
 </body>
