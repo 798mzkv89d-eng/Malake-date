@@ -9,13 +9,13 @@
       --bg-top: #fff7f9;
       --bg-mid: #ffe8ef;
       --bg-bot: #fbd2df;
-      --surface: rgba(255, 255, 255, 0.92);
+      --surface: #ffffff;
       --surface-soft: #fff6f8;
       --ink: #241018;
       --muted: #694956;
       --accent: #d91b5c;
       --accent-deep: #881337;
-      --line: rgba(190, 24, 93, 0.14);
+      --line: rgba(190, 24, 93, 0.16);
       --yes-scale: 1;
       --char-scale: 1;
     }
@@ -45,104 +45,108 @@
       width: 100%;
       max-width: 436px;
       background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border-radius: 32px;
-      padding: 28px 24px 26px;
+      padding: 26px 22px 24px;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow:
-        0 28px 70px rgba(136, 19, 55, 0.16),
-        0 4px 14px rgba(36, 16, 24, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
+        0 26px 65px rgba(136, 19, 55, 0.16),
+        0 4px 14px rgba(36, 16, 24, 0.06);
+      position: relative;
     }
 
     .badge {
+      display: inline-block;
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-deep);
-      background: linear-gradient(135deg, #ffe4ec, #ffd6e4);
+      background: #ffe4ec;
       border: 1px solid var(--line);
       padding: 6px 14px;
       border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     .stage {
-      height: 214px;
+      height: 215px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
-      overflow: visible;
+      margin-bottom: 6px;
+      pointer-events: none;
     }
 
     .character {
-      width: 188px;
-      height: 198px;
+      width: 210px;
+      height: 210px;
       transform-origin: center bottom;
       transform: scale(var(--char-scale));
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-      will-change: transform;
-    }
-
-    .character.idle {
-      animation: breathe 3.4s ease-in-out infinite;
-    }
-
-    @keyframes breathe {
-      0%, 100% { transform: scale(var(--char-scale)) translateY(0); }
-      50% { transform: scale(calc(var(--char-scale) * 1.02)) translateY(-3px); }
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
     }
 
     .character svg {
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 16px 22px rgba(36, 16, 24, 0.16));
+      filter: drop-shadow(0 14px 20px rgba(36, 16, 24, 0.15));
+    }
+
+    .pointer-arm {
+      opacity: 0;
+      transform-origin: 158px 176px;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+    .pointer-arm.point-yes {
+      opacity: 1;
+      transform: rotate(22deg) translateY(8px);
+    }
+    .pointer-arm.point-fields {
+      opacity: 1;
+      transform: rotate(-18deg) translateY(18px);
     }
 
     h1 {
-      font-size: 1.78rem;
+      font-size: 1.72rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--accent-deep);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .subtitle {
-      min-height: 46px;
-      font-size: 0.98rem;
-      line-height: 1.5;
+      min-height: 44px;
+      font-size: 0.96rem;
+      line-height: 1.45;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       padding: 0 6px;
     }
 
-    .actions {
+    .actions-arena {
+      position: relative;
+      width: 100%;
+      min-height: 120px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      min-height: 64px;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 22px;
+      background: #fff9fb;
+      border: 1px dashed rgba(190, 24, 93, 0.18);
+      z-index: 20;
     }
 
     button {
       border: 0;
       cursor: pointer;
       font-weight: 700;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
     }
 
     #yesBtn {
@@ -150,24 +154,25 @@
       color: #fff;
       padding: 13px 28px;
       border-radius: 17px;
-      font-size: 1.02rem;
-      box-shadow: 0 14px 28px rgba(190, 24, 93, 0.3);
+      font-size: 1.04rem;
+      box-shadow: 0 12px 24px rgba(190, 24, 93, 0.28);
       transform: scale(var(--yes-scale));
-      transform-origin: center;
+      z-index: 22;
     }
 
     #noBtn {
+      position: relative;
       background: #fff;
       color: #334155;
       border: 1.5px solid #cbd5e1;
-      padding: 13px 22px;
-      border-radius: 17px;
-      font-size: 0.98rem;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 0.96rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      z-index: 21;
     }
 
-    .shake-card { animation: shakeCard 0.38s ease; }
+    .shake-card { animation: shakeCard 0.36s ease; }
     @keyframes shakeCard {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
       20% { transform: translate(-8px, 2px) rotate(-1.2deg); }
@@ -176,36 +181,30 @@
       80% { transform: translate(6px, 2px) rotate(0.8deg); }
     }
 
-    .char-jolt { animation: charJolt 0.36s ease; }
+    .char-jolt { animation: charJolt 0.34s ease; }
     @keyframes charJolt {
       0%, 100% { transform: scale(var(--char-scale)) rotate(0deg); }
       25% { transform: scale(var(--char-scale)) rotate(-5deg); }
       75% { transform: scale(var(--char-scale)) rotate(5deg); }
     }
 
-    .char-joy { animation: charJoy 0.65s ease; }
+    .char-joy { animation: charJoy 0.58s ease; }
     @keyframes charJoy {
       0%, 100% { transform: scale(var(--char-scale)) translateY(0); }
-      35% { transform: scale(calc(var(--char-scale) * 1.06)) translateY(-10px); }
+      35% { transform: scale(calc(var(--char-scale) * 1.06)) translateY(-9px); }
       70% { transform: scale(var(--char-scale)) translateY(-3px); }
     }
 
-    /* Second Page / Date Planner */
     .date-panel {
       display: none;
-      margin-top: 14px;
-      padding-top: 16px;
+      margin-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
       text-align: left;
-      animation: fadeSlide 0.3s ease;
+      position: relative;
+      z-index: 20;
     }
-
     .date-panel.show { display: block; }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
 
     .section-label {
       display: block;
@@ -221,60 +220,57 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .style-btn {
       background: var(--surface-soft);
       color: var(--ink);
       border: 1.5px solid var(--line);
-      border-radius: 18px;
-      padding: 14px 12px;
-      font-size: 0.94rem;
+      border-radius: 17px;
+      padding: 13px 10px;
+      font-size: 0.93rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
-      box-shadow: 0 4px 12px rgba(136, 19, 55, 0.04);
     }
 
     .style-btn.active {
       background: linear-gradient(135deg, #f43f5e, #9f1239);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 10px 22px rgba(190, 24, 93, 0.26);
+      box-shadow: 0 10px 20px rgba(190, 24, 93, 0.24);
     }
 
     .fields-stack {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      min-width: 0;
       background: var(--surface-soft);
       padding: 10px 12px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
+      border-radius: 17px;
+      border: 1.5px solid rgba(217, 27, 92, 0.22);
     }
 
     .field label {
       font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--accent-deep);
     }
 
     .field input {
       width: 100%;
-      max-width: 100%;
       min-height: 44px;
       padding: 8px 12px;
       border-radius: 12px;
@@ -286,20 +282,14 @@
       -webkit-appearance: none;
     }
 
-    .field input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(217, 27, 92, 0.12);
-    }
-
     #confirmBtn {
       width: 100%;
-      padding: 15px 18px;
-      border-radius: 18px;
+      padding: 14px 18px;
+      border-radius: 17px;
       font-size: 1rem;
       color: #fff;
       background: linear-gradient(135deg, #9f1239, #4c0519);
-      box-shadow: 0 14px 28px rgba(76, 5, 25, 0.24);
+      box-shadow: 0 12px 24px rgba(76, 5, 25, 0.24);
     }
 
     .summary {
@@ -307,13 +297,12 @@
       margin-top: 16px;
       padding: 18px 16px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #fff1f5, #ffe4ec);
+      background: #fff1f5;
       border: 1px solid var(--line);
       color: var(--accent-deep);
       font-weight: 700;
       line-height: 1.6;
     }
-
     .summary.show { display: block; }
 
     .copy-btn {
@@ -330,13 +319,11 @@
 </head>
 <body>
   <main class="card" id="card">
-    <div class="topbar">
-      <span class="badge">Special Invite</span>
-    </div>
+    <span class="badge">Special Invite</span>
 
     <div class="stage">
-      <div class="character idle" id="character" aria-label="Expressive character">
-        <svg viewBox="0 0 220 230">
+      <div class="character" id="character" aria-label="Expressive character">
+        <svg viewBox="0 0 240 235">
           <defs>
             <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#c3ded9" />
@@ -353,69 +340,65 @@
           </defs>
 
           <!-- Shirt & Collar -->
-          <path d="M42 222 C46 178, 76 160, 110 160 C144 160, 174 178, 178 222 Z" fill="url(#shirtGrad)" stroke="#1f2937" stroke-width="4" />
-          <path d="M90 160 L110 186 L130 160" fill="#fffbeb" stroke="#1f2937" stroke-width="3.5" stroke-linejoin="round" />
+          <path d="M52 226 C56 182, 86 164, 120 164 C154 164, 184 182, 188 226 Z" fill="url(#shirtGrad)" stroke="#1f2937" stroke-width="4" />
+          <path d="M100 164 L120 190 L140 164" fill="#fffbeb" stroke="#1f2937" stroke-width="3.5" stroke-linejoin="round" />
 
-          <!-- Arms on hips -->
-          <path d="M56 184 C32 192, 26 210, 48 216 L76 216" fill="none" stroke="url(#skinGrad)" stroke-width="15" stroke-linecap="round" />
-          <path d="M164 184 C188 192, 194 210, 172 216 L144 216" fill="none" stroke="url(#skinGrad)" stroke-width="15" stroke-linecap="round" />
-          <path d="M56 184 C32 192, 26 210, 48 216 L76 216" fill="none" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round" opacity="0.45" />
-          <path d="M164 184 C188 192, 194 210, 172 216 L144 216" fill="none" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round" opacity="0.45" />
+          <!-- Left Arm -->
+          <path d="M66 188 C42 196, 36 214, 58 220 L86 220" fill="none" stroke="url(#skinGrad)" stroke-width="15" stroke-linecap="round" />
+
+          <!-- Pointing Right Arm (shows when pointing to Yes or to Fields) -->
+          <g class="pointer-arm" id="pointerArm">
+            <path d="M168 184 C198 186, 214 198, 224 214" fill="none" stroke="url(#skinGrad)" stroke-width="15" stroke-linecap="round" />
+            <circle cx="226" cy="216" r="7" fill="#c3ded9" stroke="#1f2937" stroke-width="3" />
+          </g>
 
           <!-- Neck -->
-          <rect x="97" y="132" width="26" height="36" rx="12" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4" />
+          <rect x="107" y="136" width="26" height="36" rx="12" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4" />
 
-          <!-- Bulbous Head -->
-          <path id="head" d="M52 96 C50 34, 80 16, 110 16 C140 16, 170 34, 168 96 C166 132, 140 148, 110 148 C80 148, 54 132, 52 96 Z" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4.5" />
-
-          <!-- Gloss Highlight -->
-          <ellipse cx="92" cy="34" rx="16" ry="6" fill="#ffffff" opacity="0.22" transform="rotate(-14 92 34)" />
+          <!-- Head -->
+          <path id="head" d="M62 100 C60 38, 90 20, 120 20 C150 20, 180 38, 178 100 C176 136, 150 152, 120 152 C90 152, 64 136, 62 100 Z" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4.5" />
 
           <!-- Head Spots -->
           <g fill="#3f625c" opacity="0.65">
-            <circle cx="78" cy="40" r="3.4" />
-            <circle cx="96" cy="31" r="2.8" />
-            <circle cx="118" cy="33" r="3.2" />
-            <circle cx="136" cy="44" r="3" />
+            <circle cx="88" cy="44" r="3.4" />
+            <circle cx="106" cy="35" r="2.8" />
+            <circle cx="128" cy="37" r="3.2" />
+            <circle cx="146" cy="48" r="3" />
           </g>
-
-          <!-- Forehead Wrinkles -->
-          <path d="M98 52 Q110 47 122 52" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round" opacity="0.6" />
-          <path d="M102 60 Q110 56 118 60" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
 
           <!-- Eyes -->
-          <ellipse cx="89" cy="86" rx="18" ry="20" fill="#fef9c3" stroke="#1f2937" stroke-width="4" />
-          <ellipse cx="131" cy="86" rx="18" ry="20" fill="#fef9c3" stroke="#1f2937" stroke-width="4" />
-          <circle id="pupilL" cx="92" cy="88" r="7" fill="#991b1b" />
-          <circle id="pupilR" cx="128" cy="88" r="7" fill="#991b1b" />
-          <circle cx="94.5" cy="85.5" r="2.3" fill="#fff" />
-          <circle cx="130.5" cy="85.5" r="2.3" fill="#fff" />
+          <ellipse cx="99" cy="90" rx="18" ry="20" fill="#fef9c3" stroke="#1f2937" stroke-width="4" />
+          <ellipse cx="141" cy="90" rx="18" ry="20" fill="#fef9c3" stroke="#1f2937" stroke-width="4" />
+          <circle cx="102" cy="92" r="7" fill="#991b1b" />
+          <circle cx="138" cy="92" r="7" fill="#991b1b" />
+          <circle cx="104.5" cy="89.5" r="2.3" fill="#fff" />
+          <circle cx="140.5" cy="89.5" r="2.3" fill="#fff" />
 
           <!-- Eyelids -->
-          <path id="lidL" d="M71 80 Q89 74 107 80 L107 66 L71 66 Z" fill="#84aea8" stroke="#1f2937" stroke-width="3.5" />
-          <path id="lidR" d="M113 80 Q131 74 149 80 L149 66 L113 66 Z" fill="#84aea8" stroke="#1f2937" stroke-width="3.5" />
+          <path id="lidL" d="M81 84 Q99 78 117 84 L117 70 L81 70 Z" fill="#84aea8" stroke="#1f2937" stroke-width="3.5" />
+          <path id="lidR" d="M123 84 Q141 78 159 84 L159 70 L123 70 Z" fill="#84aea8" stroke="#1f2937" stroke-width="3.5" />
 
           <!-- Brows -->
-          <path id="browL" d="M71 67 L105 74" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
-          <path id="browR" d="M149 67 L115 74" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+          <path id="browL" d="M81 71 L115 78" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+          <path id="browR" d="M159 71 L125 78" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
 
           <!-- Nose -->
-          <path d="M100 84 C93 102, 92 128, 110 132 C128 128, 127 102, 120 84 Z" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4" />
+          <path d="M110 88 C103 106, 102 132, 120 136 C138 132, 137 106, 130 88 Z" fill="url(#skinGrad)" stroke="#1f2937" stroke-width="4" />
 
           <!-- Mouth -->
-          <path id="mouth" d="M62 118 C72 111, 84 116, 94 123 M158 118 C148 111, 136 116, 126 123" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+          <path id="mouth" d="M72 122 C82 115, 94 120, 104 127 M168 122 C158 115, 146 120, 136 127" fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
 
-          <!-- Joy Blush & Hearts -->
+          <!-- Joy FX -->
           <g id="joyFX" opacity="0">
-            <ellipse cx="74" cy="108" rx="9" ry="5" fill="#fb7185" />
-            <ellipse cx="146" cy="108" rx="9" ry="5" fill="#fb7185" />
-            <path d="M34 66 C34 56, 20 56, 20 67 C20 76, 34 84, 34 84 C34 84, 48 76, 48 67 C48 56, 34 56, 34 66 Z" fill="#e11d48" />
-            <path d="M186 58 C186 50, 175 50, 175 59 C175 66, 186 72, 186 72 C186 72, 197 66, 197 59 C197 50, 186 50, 186 58 Z" fill="#fb7185" />
+            <ellipse cx="84" cy="112" rx="9" ry="5" fill="#fb7185" />
+            <ellipse cx="156" cy="112" rx="9" ry="5" fill="#fb7185" />
+            <path d="M42 70 C42 60, 28 60, 28 71 C28 80, 42 88, 42 88 C42 88, 56 80, 56 71 C56 60, 42 60, 42 70 Z" fill="#e11d48" />
+            <path d="M198 62 C198 54, 187 54, 187 63 C187 70, 198 76, 198 76 C198 76, 209 70, 209 63 C209 54, 198 54, 198 62 Z" fill="#fb7185" />
           </g>
 
-          <!-- Rage Vein -->
+          <!-- Rage FX -->
           <g id="rageFX" opacity="0">
-            <path d="M162 42 L176 28 M171 52 L189 48 M168 35 L173 16" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+            <path d="M172 46 L186 32 M181 56 L199 52 M178 39 L183 20" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
           </g>
         </svg>
       </div>
@@ -424,7 +407,7 @@
     <h1>For Malak ✨</h1>
     <p class="subtitle" id="subtitle">Would you like to go on a date with me?</p>
 
-    <div class="actions" id="actions">
+    <div class="actions-arena" id="arena">
       <button id="yesBtn" type="button">Yes 💖</button>
       <button id="noBtn" type="button">No</button>
     </div>
@@ -461,9 +444,140 @@
   <script>
     const card = document.getElementById("card");
     const character = document.getElementById("character");
+    const pointerArm = document.getElementById("pointerArm");
+    const arena = document.getElementById("arena");
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
-    const actions = document.getElementById("actions");
     const subtitle = document.getElementById("subtitle");
     const datePanel = document.getElementById("datePanel");
-    const styleButtons = document.querySelectorAll(".style-btn
+    const styleButtons = document.querySelectorAll(".style-btn");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const summary = document.getElementById("summary");
+    const summaryText = document.getElementById("summaryText");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const head = document.getElementById("head");
+    const browL = document.getElementById("browL");
+    const browR = document.getElementById("browR");
+    const lidL = document.getElementById("lidL");
+    const lidR = document.getElementById("lidR");
+    const mouth = document.getElementById("mouth");
+    const joyFX = document.getElementById("joyFX");
+    const rageFX = document.getElementById("rageFX");
+
+    let noCount = 0;
+    let selectedStyle = "Coffee Date";
+    let finalSummary = "";
+
+    const noLines = [
+      "Nope! Pointing right at Yes.",
+      "Getting angrier… press Yes already!",
+      "Still dodging? Yes is right there.",
+      "Last warning — click Yes!"
+    ];
+
+    function triggerAnim(el, cls) {
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      el.addEventListener("animationend", () => el.classList.remove(cls), { once: true });
+    }
+
+    function dodgeNoButton() {
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = Math.max(20, (arenaRect.width - btnRect.width) / 2 - 8);
+      const maxY = Math.max(12, (arenaRect.height - btnRect.height) / 2 - 6);
+      const dx = (Math.random() > 0.5 ? 1 : -1) * (40 + Math.random() * maxX);
+      const dy = (Math.random() - 0.5) * maxY * 1.4;
+      noBtn.style.transform = `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px)`;
+    }
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+
+      const charScale = Math.min(1.38, 1 + noCount * 0.08);
+      const yesScale = Math.min(1.42, 1 + noCount * 0.1);
+      document.documentElement.style.setProperty("--char-scale", charScale.toFixed(2));
+      document.documentElement.style.setProperty("--yes-scale", yesScale.toFixed(2));
+
+      joyFX.setAttribute("opacity", "0");
+      pointerArm.classList.remove("point-fields");
+      pointerArm.classList.add("point-yes");
+
+      if (noCount === 1) {
+        head.setAttribute("fill", "#a7c4bd");
+        browL.setAttribute("d", "M79 67 L115 78");
+        browR.setAttribute("d", "M161 67 L125 78");
+        rageFX.setAttribute("opacity", "0.5");
+      } else if (noCount === 2) {
+        head.setAttribute("fill", "#fca5a5");
+        browL.setAttribute("d", "M77 63 L116 80");
+        browR.setAttribute("d", "M163 63 L124 80");
+        mouth.setAttribute("d", "M76 128 Q120 109 164 128");
+        rageFX.setAttribute("opacity", "0.85");
+      } else {
+        head.setAttribute("fill", "url(#rageGrad)");
+        browL.setAttribute("d", "M75 59 L117 82");
+        browR.setAttribute("d", "M165 59 L123 82");
+        mouth.setAttribute("d", "M74 132 Q120 102 166 132");
+        rageFX.setAttribute("opacity", "1");
+      }
+
+      subtitle.textContent = noLines[Math.min(noCount - 1, noLines.length - 1)];
+      dodgeNoButton();
+      triggerAnim(card, "shake-card");
+      triggerAnim(character, "char-jolt");
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.documentElement.style.setProperty("--char-scale", "1.08");
+      head.setAttribute("fill", "url(#skinGrad)");
+      browL.setAttribute("d", "M80 70 Q99 59 115 70");
+      browR.setAttribute("d", "M125 70 Q141 59 160 70");
+      lidL.setAttribute("d", "M81 75 Q99 69 117 75 L117 66 L81 66 Z");
+      lidR.setAttribute("d", "M123 75 Q141 69 159 75 L159 66 L123 66 Z");
+      mouth.setAttribute("d", "M84 118 Q120 148 156 118");
+      joyFX.setAttribute("opacity", "1");
+      rageFX.setAttribute("opacity", "0");
+
+      pointerArm.classList.remove("point-yes");
+      pointerArm.classList.add("point-fields");
+
+      subtitle.textContent = "Yay! Fill in the fields below to lock our date:";
+      arena.style.display = "none";
+      datePanel.classList.add("show");
+      triggerAnim(character, "char-joy");
+    });
+
+    styleButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        styleButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedStyle = btn.dataset.style;
+      });
+    });
+
+    confirmBtn.addEventListener("click", () => {
+      const dateVal = document.getElementById("dateInput").value || "Soon";
+      const timeVal = document.getElementById("timeInput").value || "Evening";
+      finalSummary = `${selectedStyle} — ${dateVal} at ${timeVal}`;
+      datePanel.classList.remove("show");
+      pointerArm.classList.remove("point-fields");
+      subtitle.textContent = "It's a date! ❤️";
+      summaryText.innerHTML = `${selectedStyle}<br>${dateVal} at ${timeVal}`;
+      summary.classList.add("show");
+      triggerAnim(character, "char-joy");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(finalSummary);
+        copyBtn.textContent = "Copied ✓";
+      } catch {
+        copyBtn.textContent = "Ready to share";
+      }
+    });
+  </script>
+</body>
+</html>
